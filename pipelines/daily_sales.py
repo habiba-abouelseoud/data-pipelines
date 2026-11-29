@@ -1,4 +1,3 @@
-"""Daily sales pipeline: reads raw orders and writes a per-day revenue summary."""
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -16,6 +15,7 @@ def load_sales(path: str) -> pd.DataFrame:
 
 
 def daily_summary(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.drop_duplicates(subset=["order_id"])
     summary = df.groupby(df["order_date"].dt.date).agg(
         orders=("order_id", "count"),
         revenue=("amount", "sum"),
