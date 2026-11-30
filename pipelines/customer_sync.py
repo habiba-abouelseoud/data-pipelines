@@ -10,7 +10,7 @@ def normalize_customers(df: pd.DataFrame) -> pd.DataFrame:
 def sync(crm_path: str, billing_path: str) -> pd.DataFrame:
     crm = normalize_customers(pd.read_csv(crm_path))
     billing = pd.read_csv(billing_path)
-    return crm.merge(billing, on="customer_name", how="left")
+    return crm.merge(billing, on="customer_id", how="left")
 
 
 if __name__ == "__main__":
