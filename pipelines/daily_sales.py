@@ -1,6 +1,7 @@
 """Daily sales pipeline: reads raw orders and writes a per-day revenue summary."""
 import sys
 from datetime import datetime
+from pandas.errors import EmptyDataError
 from pathlib import Path
 
 import pandas as pd
@@ -9,8 +10,13 @@ DATE_FORMAT = "%d/%m/%Y"
 OUTPUT_PATH = Path("output/daily_summary.csv")
 
 
+EXPECTED_SALES_COLUMNS = ["order_id", "order_date", "amount"]
+
 def load_sales(path: str) -> pd.DataFrame:
-    df = pd.read_csv(path)
+    try:
+        df = pd.read_csv(path)
+    except EmptyDataError:
+        return pd.DataFrame(columns=EXPECTED_SALES_COLUMNS)
     df["order_date"] = df["order_date"].apply(lambda d: datetime.strptime(d, DATE_FORMAT))
     return df
 
