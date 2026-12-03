@@ -11,7 +11,7 @@ OUTPUT_PATH = Path("output/daily_summary.csv")
 
 def load_sales(path: str) -> pd.DataFrame:
     df = pd.read_csv(path)
-    df["order_date"] = df["order_date"].apply(lambda d: datetime.strptime(d, DATE_FORMAT))
+    df["order_date"] = pd.to_datetime(df["order_date"])
     return df
 
 
