@@ -3,9 +3,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-import pandas as pd
+import pandas as pd # noqa
 
-DATE_FORMAT = "%d/%m/%Y"
+DATE_FORMAT = "%Y-%m-%d"
 OUTPUT_PATH = Path("output/daily_summary.csv")
 
 
