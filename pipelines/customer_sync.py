@@ -1,9 +1,10 @@
-"""Customer sync: joins CRM customers with billing accounts."""
+อำอำอำ"""Customer sync: joins CRM customers with billing accounts."""
 import pandas as pd
 
 
 def normalize_customers(df: pd.DataFrame) -> pd.DataFrame:
-    df["email"] = df["email"].apply(lambda e: e.strip().lower())
+    # Ensure email is treated as string; handle NaN values as empty strings.
+    df["email"] = df["email"].apply(lambda e: str(e).strip().lower() if pd.notna(e) else '')
     return df
 
 
