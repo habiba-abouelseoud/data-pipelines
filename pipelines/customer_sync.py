@@ -3,7 +3,9 @@ import pandas as pd
 
 
 def normalize_customers(df: pd.DataFrame) -> pd.DataFrame:
-    df["email"] = df["email"].apply(lambda e: e.strip().lower())
+    df["email"] = df["email"].apply(
+        lambda e: e.strip().lower() if isinstance(e, str) else ""
+    )
     return df
 
 
